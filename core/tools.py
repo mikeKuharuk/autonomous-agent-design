@@ -1,4 +1,4 @@
-"""Інструменти агента підтримки гравців.
+"""Інструменти агента підтримки гравців (спільне ядро курсу).
 
 Кожен інструмент має Pydantic-схему входу (закриту: extra="forbid"),
 опис для моделі у docstring і повертає JSON-рядок єдиного формату:
@@ -16,7 +16,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from .mock_data import (
     CLIENT_CRASHES,
     COMPENSATION_BASE,
-    KNOWN_ISSUES,
     LATEST_VERSION,
     MIN_SUPPORTED_VERSION,
     PLAYERS,
@@ -176,45 +175,7 @@ def check_client(platform: str, app_version: str) -> str:
     return ok(data)
 
 
-# ---------- 4. Пошук відомих проблем ----------
-
-class KnownIssuesInput(StrictInput):
-    query: str = Field(
-        description="Опис проблеми своїми словами, 3–200 символів (наприклад, «вилітає при відкритті івенту»).",
-        min_length=3,
-        max_length=200,
-    )
-    platform: Optional[Literal["android", "ios"]] = Field(
-        default=None, description="Платформа для фільтрації (необов'язково)."
-    )
-    limit: int = Field(default=3, ge=1, le=5, description="Скільки результатів повернути, від 1 до 5.")
-
-
-@tool(args_schema=KnownIssuesInput)
-def search_known_issues(query: str, platform: Optional[str] = None, limit: int = 3) -> str:
-    """Шукає в базі відомих проблем гри збіги з описом проблеми гравця.
-
-    Коли використовувати: щоб знайти відоме рішення, обхідний шлях або політику
-    (компенсації, бани, повернення коштів) для описаної проблеми.
-    Коли НЕ використовувати: для фактів про конкретного гравця чи покупку —
-    для цього є профіль і статус покупки.
-    Повертає до `limit` записів, відсортованих за кількістю збігів; порожній список — збігів немає.
-    """
-    simulate_delay("search_known_issues")
-    text = query.lower()
-    scored = []
-    for issue in KNOWN_ISSUES:
-        if platform and platform not in issue["platforms"]:
-            continue
-        score = sum(1 for tag in issue["tags"] if tag in text)
-        if score:
-            scored.append((score, issue))
-    scored.sort(key=lambda pair: pair[0], reverse=True)
-    results = [{key: value for key, value in issue.items() if key != "tags"} for _, issue in scored[:limit]]
-    return ok({"query": query, "matches": results})
-
-
-# ---------- 5. Статус серверів ----------
+# ---------- 4. Статус серверів ----------
 
 REGION_ALIASES = {
     "europe": "eu", "європа": "eu", "європі": "eu", "європи": "eu", "eu-west": "eu",
@@ -251,7 +212,7 @@ def get_server_status(region: str) -> str:
     return ok(SERVER_STATUS[region])
 
 
-# ---------- 6. Розрахунок компенсації ----------
+# ---------- 5. Розрахунок компенсації ----------
 
 class CompensationInput(StrictInput):
     issue_type: Literal["missed_event", "lost_purchase", "crash_progress_loss", "server_outage"] = Field(
@@ -290,12 +251,60 @@ def calculate_compensation(issue_type: str, player_level: int, hours_affected: f
     return ok({"issue_type": issue_type, "player_level": player_level, "crystals": amount})
 
 
-ALL_TOOLS = [
+# ---------- 6. Нарахування компенсації (ризикова дія) ----------
+
+GRANTS: list[dict] = []
+MAX_GRANT_CRYSTALS = 2000
+
+
+class GrantCompensationInput(StrictInput):
+    player_id: str = Field(description="ID гравця у форматі P-1234.", pattern=r"^P-\d{4}$")
+    crystals: int = Field(
+        ge=1, le=MAX_GRANT_CRYSTALS, description=f"Скільки кристалів нарахувати, від 1 до {MAX_GRANT_CRYSTALS}."
+    )
+    reason: str = Field(
+        min_length=5, max_length=200, description="Причина нарахування для журналу, наприклад «пропущений івент через KI-01»."
+    )
+
+    @field_validator("player_id", mode="before")
+    @classmethod
+    def normalize_player_id(cls, value):
+        return PlayerProfileInput.normalize_player_id(value)
+
+
+@tool(args_schema=GrantCompensationInput)
+def grant_compensation(player_id: str, crystals: int, reason: str) -> str:
+    """Нараховує гравцю кристали як компенсацію. РИЗИКОВА ДІЯ: виконується лише після підтвердження оператора.
+
+    Коли використовувати: гравцю належить компенсація, суму вже розраховано calculate_compensation,
+    і гравець просить її нарахувати.
+    Коли НЕ використовувати: проблему не підтверджено, сума не розрахована або гравець лише питає про розмір.
+    Помилки: not_found — гравця немає; forbidden — гравець забанений.
+    """
+    simulate_delay("grant_compensation")
+    player = PLAYERS.get(player_id)
+    if player is None:
+        return error("not_found", f"Гравця {player_id} не знайдено.")
+    if player["banned"]:
+        return error("forbidden", f"Гравець {player_id} забанений — нарахування заборонене.")
+    grant = {
+        "grant_id": f"G-{len(GRANTS) + 1:04d}",
+        "player_id": player_id,
+        "crystals": crystals,
+        "reason": reason,
+        "status": "granted",
+    }
+    GRANTS.append(grant)
+    return ok(grant)
+
+
+READ_TOOLS = [
     get_player_profile,
     get_purchase_status,
     check_client,
-    search_known_issues,
     get_server_status,
     calculate_compensation,
 ]
+RISKY_TOOLS = [grant_compensation]
+ALL_TOOLS = READ_TOOLS + RISKY_TOOLS
 TOOLS_BY_NAME = {t.name: t for t in ALL_TOOLS}
