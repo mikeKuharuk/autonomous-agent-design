@@ -86,7 +86,7 @@ def test_knowledge_base_has_enough_docs():
 
 def test_search_knowledge_returns_top3(tmp_path):
     knowledge.init_knowledge_base(path=str(tmp_path / "chroma"), embedding_function=HashEmbedding())
-    result = call(knowledge.search_knowledge, query="Терміни відповіді підтримки (SLA)")
+    result = call(knowledge.search_knowledge, query="Терміни відповіді підтримки: скільки чекати (SLA)")
     matches = result["data"]["matches"]
     assert len(matches) == 3
     assert matches[0]["id"] == "POL-05"
