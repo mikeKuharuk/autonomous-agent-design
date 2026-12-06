@@ -1,0 +1,50 @@
+[
+  {
+    "query": "пароль правильний, але гра пише помилку 403",
+    "expected": "ERR-403",
+    "rank": 2,
+    "top3": "TRB-LOGIN, ERR-403, REC-BAN"
+  },
+  {
+    "query": "гра каже, що сесія закінчилась, і просить увійти знову",
+    "expected": "ERR-401",
+    "rank": 1,
+    "top3": "ERR-401, FAQ-ACC, TRB-LOGIN"
+  },
+  {
+    "query": "після поїздки за кордон акаунт заблокували",
+    "expected": "ERR-LOCK",
+    "rank": 1,
+    "top3": "ERR-LOCK, REC-BAN, ERR-403"
+  },
+  {
+    "query": "немає доступу до старої пошти, як змінити email",
+    "expected": "REC-EMAIL",
+    "rank": 1,
+    "top3": "REC-EMAIL, REC-PASS, ERR-403"
+  },
+  {
+    "query": "загубив телефон з кодами двофакторної автентифікації",
+    "expected": "REC-2FA",
+    "rank": 1,
+    "top3": "REC-2FA, TRB-LOGIN, REC-PASS"
+  },
+  {
+    "query": "як оскаржити бан акаунта",
+    "expected": "REC-BAN",
+    "rank": 3,
+    "top3": "ERR-LOCK, ESC, REC-BAN"
+  },
+  {
+    "query": "скільки чекати відповіді на тікет",
+    "expected": "SLA",
+    "rank": 1,
+    "top3": "SLA, ERR-503, ERR-401"
+  },
+  {
+    "query": "кому передати проблему з оплатою",
+    "expected": "ESC",
+    "rank": 1,
+    "top3": "ESC, REC-EMAIL, SLA"
+  }
+]

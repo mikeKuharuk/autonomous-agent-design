@@ -1,0 +1,92 @@
+{
+  "runs": [
+    {
+      "agent": "ReAct",
+      "run": 1,
+      "thread_id": "CMP-REACT-1",
+      "llm_calls": 4,
+      "tool_calls": 5,
+      "elapsed_s": 8.7,
+      "quality_5": 5,
+      "stop_reason": "finished"
+    },
+    {
+      "agent": "Plan-and-Execute",
+      "run": 1,
+      "thread_id": "CMP-PE-1",
+      "llm_calls": 16,
+      "tool_calls": 5,
+      "elapsed_s": 39.2,
+      "quality_5": 5,
+      "stop_reason": "finished"
+    },
+    {
+      "agent": "ReAct",
+      "run": 2,
+      "thread_id": "CMP-REACT-2",
+      "llm_calls": 4,
+      "tool_calls": 5,
+      "elapsed_s": 9.2,
+      "quality_5": 5,
+      "stop_reason": "finished"
+    },
+    {
+      "agent": "Plan-and-Execute",
+      "run": 2,
+      "thread_id": "CMP-PE-2",
+      "llm_calls": 16,
+      "tool_calls": 6,
+      "elapsed_s": 43.5,
+      "quality_5": 5,
+      "stop_reason": "finished"
+    },
+    {
+      "agent": "ReAct",
+      "run": 3,
+      "thread_id": "CMP-REACT-3",
+      "llm_calls": 4,
+      "tool_calls": 5,
+      "elapsed_s": 9.2,
+      "quality_5": 5,
+      "stop_reason": "finished"
+    },
+    {
+      "agent": "Plan-and-Execute",
+      "run": 3,
+      "thread_id": "CMP-PE-3",
+      "llm_calls": 16,
+      "tool_calls": 5,
+      "elapsed_s": 40.2,
+      "quality_5": 5,
+      "stop_reason": "finished"
+    }
+  ],
+  "summary": [
+    {
+      "agent": "ReAct",
+      "runs": 3,
+      "llm_calls (mean)": 4,
+      "llm_calls (min–max)": "4–4",
+      "tool_calls (mean)": 5,
+      "tool_calls (min–max)": "5–5",
+      "elapsed_s (mean)": 9.0,
+      "elapsed_s (min–max)": "8.7–9.2",
+      "quality_5 (mean)": 5,
+      "quality_5 (min–max)": "5–5",
+      "finished": 3
+    },
+    {
+      "agent": "Plan-and-Execute",
+      "runs": 3,
+      "llm_calls (mean)": 16,
+      "llm_calls (min–max)": "16–16",
+      "tool_calls (mean)": 5.3,
+      "tool_calls (min–max)": "5–6",
+      "elapsed_s (mean)": 41.0,
+      "elapsed_s (min–max)": "39.2–43.5",
+      "quality_5 (mean)": 5,
+      "quality_5 (min–max)": "5–5",
+      "finished": 3
+    }
+  ]
+}
