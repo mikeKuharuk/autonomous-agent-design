@@ -10,7 +10,7 @@
 | ДЗ1. ReAct-агент у LangGraph | [`hw1/`](hw1/) |
 | ДЗ2. Plan-and-Execute + SqliteSaver + Agentic RAG + HITL | [`hw2/`](hw2/) |
 | ПР1. Support Bot (варіант 12): ReAct + Plan-and-Execute + HITL | [`pr1/`](pr1/) |
-| ПР2. MAS + MCP + security hardening | `pr2/` |
+| ПР2. MAS підтримки гравців: LangGraph + CrewAI, MCP, guardrails (варіант 1) | [`pr2/`](pr2/) |
 | ДЗ3. Фінальне: supervisor-MAS + MCP + guardrails + evals | `final/` |
 
 `core/` — спільне ядро: інструменти, тестові дані, ліміти агента, журнал траєкторії.
