@@ -1,0 +1,123 @@
+{
+  "project": "pr2-forge-support",
+  "trace_ids": [
+    "01a26e77-1e03-7275-87df-1c23fa2b5ed6",
+    "01a26e77-8f57-72f0-bdd2-0546f46d725d"
+  ],
+  "root": "LangGraph · LG-DEMO",
+  "segments": 2,
+  "url": "https://smith.langchain.com/o/d085e934-1a1c-42df-82de-69db3dc3cb14/projects/p/08b05211-02f7-44a1-9b93-f0c869192a25/r/01a26e77-1e03-7275-87df-1c23fa2b5ed6?poll=true",
+  "spans": [
+    {
+      "name": "LangGraph · LG-DEMO",
+      "run_type": "chain",
+      "latency_s": 29.01,
+      "status": "success",
+      "depth": 0,
+      "total_tokens": 14601
+    },
+    {
+      "name": "input_guard",
+      "run_type": "chain",
+      "latency_s": 1.23,
+      "status": "success",
+      "depth": 1,
+      "total_tokens": 1367
+    },
+    {
+      "name": "guardrail: input rules",
+      "run_type": "chain",
+      "latency_s": 0.0,
+      "status": "success",
+      "depth": 2
+    },
+    {
+      "name": "guardrail: input classifier",
+      "run_type": "chain",
+      "latency_s": 1.23,
+      "status": "success",
+      "depth": 2,
+      "total_tokens": 1367
+    },
+    {
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "latency_s": 1.22,
+      "status": "success",
+      "depth": 3,
+      "total_tokens": 1367
+    },
+    {
+      "name": "RunnableParallel<raw>",
+      "run_type": "chain",
+      "latency_s": 1.21,
+      "status": "success",
+      "depth": 4,
+      "total_tokens": 1367
+    },
+    {
+      "name": "ChatAnthropic",
+      "run_type": "llm",
+      "latency_s": 1.21,
+      "status": "success",
+      "depth": 5,
+      "total_tokens": 1367
+    },
+    {
+      "name": "RunnableWithFallbacks",
+      "run_type": "chain",
+      "latency_s": 0.01,
+      "status": "success",
+      "depth": 4
+    },
+    {
+      "name": "RunnableAssign<parsed,parsing_error>",
+      "run_type": "chain",
+      "latency_s": 0.01,
+      "status": "success",
+      "depth": 5
+    },
+    {
+      "name": "RunnableParallel<parsed,parsing_error>",
+      "run_type": "chain",
+      "latency_s": 0.01,
+      "status": "success",
+      "depth": 6
+    },
+    {
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "latency_s": 0.01,
+      "status": "success",
+      "depth": 7
+    },
+    {
+      "name": "RunnableLambda",
+      "run_type": "chain",
+      "latency_s": 0.0,
+      "status": "success",
+      "depth": 8
+    },
+    {
+      "name": "PydanticOutputParser",
+      "run_type": "parser",
+      "latency_s": 0.0,
+      "status": "success",
+      "depth": 8
+    },
+    {
+      "name": "RunnableLambda",
+      "run_type": "chain",
+      "latency_s": 0.0,
+      "status": "success",
+      "depth": 7
+    },
+    {
+      "name": "after_input",
+      "run_type": "chain",
+      "latency_s": 0.0,
+      "status": "success",
+      "depth": 2
+    }
+  ]
+}

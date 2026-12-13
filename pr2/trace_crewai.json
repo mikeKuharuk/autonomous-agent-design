@@ -1,0 +1,115 @@
+{
+  "project": "pr2-forge-support",
+  "trace_ids": [
+    "00000000-0000-0000-24da-c552a3c335ac"
+  ],
+  "root": "crewai.workflow",
+  "segments": 1,
+  "url": "https://smith.langchain.com/o/d085e934-1a1c-42df-82de-69db3dc3cb14/projects/p/08b05211-02f7-44a1-9b93-f0c869192a25/r/00000000-0000-0000-24da-c552a3c335ac?poll=true",
+  "spans": [
+    {
+      "name": "crewai.workflow",
+      "run_type": "chain",
+      "latency_s": 32.47,
+      "status": "success",
+      "depth": 0,
+      "total_tokens": 17561
+    },
+    {
+      "name": "Звернення гравця: Мій ID P-3001. Набір «Кузня майстра» (покупка T-2045) я опла�",
+      "run_type": "chain",
+      "latency_s": 32.39,
+      "status": "success",
+      "depth": 1,
+      "total_tokens": 17561
+    },
+    {
+      "name": "triage.agent",
+      "run_type": "llm",
+      "latency_s": 32.39,
+      "status": "success",
+      "depth": 2,
+      "total_tokens": 17561
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 2.56,
+      "status": "success",
+      "depth": 3,
+      "total_tokens": 1518
+    },
+    {
+      "name": "orders.agent",
+      "run_type": "llm",
+      "latency_s": 9.99,
+      "status": "success",
+      "depth": 3,
+      "total_tokens": 3589
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 1.19,
+      "status": "success",
+      "depth": 4,
+      "total_tokens": 1176
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 3.69,
+      "status": "success",
+      "depth": 4,
+      "total_tokens": 2413
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 2.8,
+      "status": "success",
+      "depth": 3,
+      "total_tokens": 2347
+    },
+    {
+      "name": "billing.agent",
+      "run_type": "llm",
+      "latency_s": 14.86,
+      "status": "success",
+      "depth": 3,
+      "total_tokens": 7205
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 1.45,
+      "status": "success",
+      "depth": 4,
+      "total_tokens": 1843
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 2.17,
+      "status": "success",
+      "depth": 4,
+      "total_tokens": 2424
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 3.38,
+      "status": "success",
+      "depth": 4,
+      "total_tokens": 2938
+    },
+    {
+      "name": "anthropic.chat",
+      "run_type": "llm",
+      "latency_s": 1.77,
+      "status": "success",
+      "depth": 3,
+      "total_tokens": 2902
+    }
+  ]
+}
