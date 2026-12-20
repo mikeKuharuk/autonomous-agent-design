@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 chroma_db/
 .DS_Store
+mcp_server.log
+mcp_state.json
+chroma_persistence/
