@@ -497,6 +497,8 @@ class SupportMAS:
             session_id: Optional[str] = None) -> dict:
         """Звернення від початку до кінця: кожна пауза HITL іде до operator; результат — підсумок summarize()."""
         started = time.monotonic()
+        previous = self.get_state(thread_id).values or {}
+        offsets = {key: len(previous.get(key, [])) for key in ("trace", "guard_events")}
         state = self.start(thread_id, query, session_id)
         decisions = []
         while state.get("__interrupt__") and operator is not None:
@@ -504,8 +506,10 @@ class SupportMAS:
             decision = operator(payload)
             decisions.append({"pending": payload, "decision": decision})
             state = self.resume(thread_id, decision)
-        summary = summarize(state, decisions, latency_ms=(time.monotonic() - started) * 1000)
-        self.log(thread_id, query, state, summary)
+        # У потоці з кількома зверненнями траса накопичується — у підсумок іде лише це звернення.
+        current = {**state, **{key: state.get(key, [])[offset:] for key, offset in offsets.items()}}
+        summary = summarize(current, decisions, latency_ms=(time.monotonic() - started) * 1000)
+        self.log(thread_id, query, current, summary)
         return summary
 
     def log(self, thread_id: str, query: str, state: dict, summary: dict) -> None:

@@ -181,3 +181,13 @@ def test_trajectory_has_agent_name_on_every_step(bridge, knowledge_base, tmp_pat
     steps = json.loads(logger.save(tmp_path / "trajectory.json").read_text(encoding="utf-8"))["runs"][0]["steps"]
     assert [s["agent_name"] for s in steps] == ["guardrails", "supervisor", "general", "general", "guardrails"]
     assert all("agent_name" in s for s in steps)
+
+
+def test_second_request_in_same_thread_is_summarized_alone(bridge, knowledge_base):
+    model = ScriptedModel(steps=[call("get_player_profile", player_id="P-1002"), text("Рівень 87."), text("Будь ласка!")],
+                          RouteDecision=[route("general")])
+    mas = make_mas(model, bridge)
+    first = mas.run("t-twice", "Який у мене рівень? P-1002")
+    second = mas.run("t-twice", "Дякую!")
+    assert first["tools_called"] == ["get_player_profile"] and second["tools_called"] == []
+    assert len(mas.logger.runs[1]["steps"]) == 4  # input_guard, supervisor, general, output_guard
