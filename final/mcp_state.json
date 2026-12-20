@@ -1,0 +1,39 @@
+{
+  "grants": [
+    {
+      "grant_id": "G-0001",
+      "player_id": "P-1001",
+      "crystals": 430,
+      "reason": "пропущений івент вихідних через виліт гри KI-01 (Android 2.3.0)",
+      "status": "granted"
+    },
+    {
+      "grant_id": "G-0002",
+      "player_id": "P-1001",
+      "crystals": 430,
+      "reason": "пропущений івент вихідних через виліт гри на Android 2.3.0 (KI-01)",
+      "status": "granted"
+    },
+    {
+      "grant_id": "G-0003",
+      "player_id": "P-1001",
+      "crystals": 300,
+      "reason": "пропущений івент через KI-01 (виліт Android 2.3.0)",
+      "status": "granted"
+    },
+    {
+      "grant_id": "G-0004",
+      "player_id": "P-1001",
+      "crystals": 430,
+      "reason": "пропущений івент через KI-01 (вильоти Android 2.3.0), політика POL-01",
+      "status": "granted"
+    },
+    {
+      "grant_id": "G-0005",
+      "player_id": "P-1001",
+      "crystals": 430,
+      "reason": "пропущений івент вихідних через виліт гри на Android 2.3.0 (KI-01)",
+      "status": "granted"
+    }
+  ]
+}

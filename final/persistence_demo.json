@@ -1,0 +1,49 @@
+{
+  "crash": {
+    "pid": 4883,
+    "steps_done": [
+      1,
+      2
+    ],
+    "plan": [
+      "Отримати профіль гравця P-1001: рівень, платформа, версія гри, VIP і статус бану (get_player_profile)",
+      "Знайти в базі знань відому проблему з вильотами гри при відкритті вікна івенту на Android 2.3.0 та політику компенсацій за пропущені івенти (search_knowledge)",
+      "Розрахувати розмір компенсації за політикою студії з урахуванням рівня гравця з профілю (calculate_compensation)",
+      "Нарахувати гравцю розраховану компенсацію в кристалах, якщо проблему підтверджено; дія виконується лише після підтвердження оператора (grant_compensation)",
+      "Сформувати відповідь гравцю"
+    ]
+  },
+  "resume": {
+    "pid": 5098,
+    "restored_state": {
+      "next": [
+        "billing_executor"
+      ],
+      "current_step": 2,
+      "results": 2,
+      "agent": "billing"
+    },
+    "executor_steps_total": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "executor_steps_after_restart": [
+      3,
+      4,
+      5
+    ],
+    "steps_repeated": false,
+    "tools_called": [
+      "get_player_profile",
+      "search_knowledge",
+      "search_knowledge",
+      "calculate_compensation",
+      "grant_compensation"
+    ],
+    "final_answer": "Ми підтвердили, що це відома проблема: у версії 2.3.0 на Android гра вилітає при відкритті вікна івенту. За політикою компенсацій ми вже нарахували вам 430 кристалів (нарахування G-0004). Щоб уникнути вильотів, оновіть гру до версії 2.3.1 у Google Play, де проблему виправлено.",
+    "stop_reason": "finished"
+  }
+}
