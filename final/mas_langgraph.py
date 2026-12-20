@@ -22,6 +22,7 @@
 Стан — SqliteSaver (agent_state.db): граф відновлюється за thread_id після перезапуску процесу.
 """
 
+import contextvars
 import json
 import operator
 import sys
@@ -39,7 +40,10 @@ from langchain_core.tools import StructuredTool  # noqa: E402
 from langgraph.graph import END, START, StateGraph  # noqa: E402
 from langgraph.graph.message import add_messages  # noqa: E402
 from langgraph.types import Command  # noqa: E402
+from langsmith import traceable  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
+
+import core.execution  # noqa: E402
 
 from core.safety import LOOP_REPEATS, MAX_STEPS, STOP_MESSAGES, TIMEOUT_S, LoopDetector  # noqa: E402
 from guardrails import (  # noqa: E402
@@ -57,6 +61,22 @@ from tools_legacy import LOCAL_TOOLS, error, is_ok, run_tool  # noqa: E402
 from trajectory_logger import MASTrajectoryLogger  # noqa: E402
 
 AGENTS = ("billing", "tech", "researcher", "general")
+
+
+class ContextExecutor(ThreadPoolExecutor):
+    """Пул потоків, що переносить контекст (contextvars) у потік виконання.
+
+    Ліміт часу на виклик моделі й інструмента (ДЗ1–ДЗ2) реалізовано через пул потоків, а LangSmith прив'язує
+    дочірні спани через contextvars. Без перенесення контексту виклики моделі й інструментів випадають
+    з траси вузла й з'являються в проєкті окремими трасами без батька.
+    """
+
+    def submit(self, fn, /, *args, **kwargs):
+        return super().submit(contextvars.copy_context().run, fn, *args, **kwargs)
+
+
+# Пул виконання інструментів спільного ядра (core.execution.run_tool) — теж з перенесенням контексту.
+core.execution._executor = ContextExecutor(max_workers=4)
 RESULT_CHARS = 600
 RECURSION_LIMIT = 120
 # Чекпоінт пишеться синхронно після кожного кроку графа. За замовчуванням LangGraph пише його у фоні,
@@ -163,6 +183,7 @@ def guard_tools(agent: str, tools: list, tool_guard: ToolGuard, events: list) ->
     """Обгортка інструментів агента: перевірка allowlist перед викликом і сканування результату після нього."""
     wrapped = []
     for tool in tools:
+        @traceable(run_type="tool", name=tool.name, metadata={"agent": agent})
         def run(_tool=tool, **kwargs) -> str:
             check = tool_guard.check(agent, _tool.name)
             if not check.allowed:
@@ -285,7 +306,7 @@ class SupportMAS:
     ):
         self.model = model
         self.bridge = bridge
-        self.pool = ThreadPoolExecutor(max_workers=4)
+        self.pool = ContextExecutor(max_workers=4)
         self.call_timeout_s = call_timeout_s
         self.rate_limiter = rate_limiter or RateLimiter()
         self.tool_guard = tool_guard or ToolGuard()
@@ -312,6 +333,7 @@ class SupportMAS:
         }
         # billing — Plan-and-Execute з ДЗ2 з інструментами MCP + локальними (усі під guardrails).
         self.billing = PlanExecuteAgent(model, checkpointer=None, tools=self.tools_by_agent["billing"])
+        self.billing.pool = ContextExecutor(max_workers=4)
         self.graph = self._build_graph(checkpointer)
 
     # ---------- Вузли ----------
